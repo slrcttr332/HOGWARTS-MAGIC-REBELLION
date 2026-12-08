@@ -39,7 +39,10 @@ const H=()=>({Authorization:"Bearer "+S("tok"),Accept:"application/vnd.github+js
 const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const TMR=/(\d{1,2}(?::\d{2})?\s?(?:am|pm)\s+a\s+\d{1,2}(?::\d{2})?\s?(?:am|pm))\s*$/i,DAYR=/lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo/i;
 const DEFIMG={"Gran Comedor":"images/gran-comedor.webp","Sala de retos":"images/sala-de-retos.webp","Postulaciones":"images/postulaciones.webp","Cabina Fotográfica":"images/cabina.webp","Cabina":"images/cabina.webp","Uniforme en Zepeto":"images/zepeto.webp","Corazón de bruja":"images/corazon-de-bruja.webp","Instagram":"images/instagram.webp"};
-function norm(c){c.sections.forEach(s=>s.items.forEach(i=>{if(!i.img&&DEFIMG[i.t])i.img=DEFIMG[i.t];if(["dias","hora","cat","btn"].some(k=>k in i))return;let h=i.h||"";
+function norm(c){c.sections.forEach(s=>s.items.forEach(i=>{if(!i.img&&DEFIMG[i.t])i.img=DEFIMG[i.t];
+const ab=(i.d||"").match(/\s*ETIQUETA A @ABICHUELA EN EL GRAN COMEDOR\s*$/i);if(ab&&!i.aviso){i.d=i.d.slice(0,ab.index).trim();i.aviso="Etiqueta a @Abichuela en el Gran Comedor."}
+const rg=(i.d||"").match(/\s*EL REGISTRO ES OBLIGATORIO PARA PARTICIPAR\.?\s*$/i);if(rg&&!i.aviso){i.d=i.d.slice(0,rg.index).trim();i.aviso="El registro es obligatorio para participar. Si no te registras en las primeras 24 horas, se te elimina por posible fantasma."}
+if(["dias","hora","cat","btn"].some(k=>k in i))return;let h=i.h||"";
 if(["zepeto","canal","instagram"].includes(h)){i.btn=h;i.h="";return}
 if(s.id=="grupos"&&h.includes(" · ")){const p=h.split(" · ");i.cat=p.shift();h=p.join(" · ")}
 if(s.id=="grupos"||s.id=="tiendas"){const m=h.match(TMR);let o="",r=h;if(m){o=m[1];r=h.slice(0,m.index).replace(/[ ,]+$/,"")}const dy=DAYR.test(r);i.dias=dy?r:"";i.hora=o;i.h=dy?"":r}}));return c}
@@ -66,7 +69,7 @@ tp.append(mk("span",0,"Desde"),ta,mk("span",0,"hasta"),tb);
 fs.append(dI,mk("div",0,"Toca los días para marcarlos o escríbelos arriba"),ch,hI,tp,F(it,"h","Nota (opcional)",{ph:"Ej. Cuando se solicite"}));return fs}
 function itemBox(s,it,ii){const box=mk("div","it"),hd=mk("div","ih",`<b>Elemento ${ii+1} de ${s.items.length}</b>`),sp=mk("span",0,esc(it.t||"Sin nombre")),ib=mk("div","ib");
 ib.append(B("↑","s",()=>mv(s.items,ii,-1)),B("↓","s",()=>mv(s.items,ii,1)),B("Quitar","x",()=>{if(confirm("¿Quitar este elemento?")){s.items.splice(ii,1);mark();render()}}));hd.append(sp,ib);
-const bd=mk("div","bd");bd.append(F(it,"t","Nombre",{on:()=>sp.textContent=it.t||"Sin nombre"}),F(it,"d","Descripción",{area:1}));
+const bd=mk("div","bd");bd.append(F(it,"t","Nombre",{on:()=>sp.textContent=it.t||"Sin nombre"}),F(it,"d","Descripción",{area:1}));if(s.id!="faq")bd.append(F(it,"aviso","Aviso destacado (opcional, solo cuando hace falta)",{area:1,ph:"Texto que se resalta en la tarjeta. Déjalo vacío si no lo necesitas."}));
 if(s.id=="grupos")bd.append(SEL(it,"cat","Tipo de grupo",[["","Sin tipo"],["Fijo","Fijo"],["Opcional","Opcional"],["Temporal","Temporal"]]));
 if(s.id=="grupos"||s.id=="tiendas")bd.append(sched(it));
 if(s.id=="bienvenida")bd.append(SEL(it,"btn","Botón que se muestra",[["","Ninguno"],["zepeto","Uniformes de Zepeto"],["canal","Canal Corazón de bruja"],["instagram","Instagram"]]));

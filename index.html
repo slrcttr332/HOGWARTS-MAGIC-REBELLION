@@ -1,8 +1,8 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hogwarts Magic Rebellion | Colegio de actividades de Harry Potter en WhatsApp</title>
-<meta name="description" content="Colegio de actividades de Harry Potter en WhatsApp para Latinoamérica. Gana puntos, compra en las tiendas, toma clases y compite por la copa de tu casa.">
-<meta property="og:title" content="Hogwarts Magic Rebellion"><meta property="og:description" content="Te sentirás como en un verdadero Hogwarts. Colegio de actividades en WhatsApp."><meta property="og:image" content="images/duelos.webp"><meta property="og:type" content="website">
+<title>Hogwarts Magic Rebellion | Colegio de rol de Harry Potter en WhatsApp</title>
+<meta name="description" content="Colegio de rol de Harry Potter en WhatsApp para Latinoamérica. Gana puntos, compra en las tiendas, toma clases y compite por la copa de tu casa.">
+<meta property="og:title" content="Hogwarts Magic Rebellion"><meta property="og:description" content="Te sentirás como en un verdadero Hogwarts. Colegio de rol en WhatsApp."><meta property="og:image" content="images/duelos.webp"><meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -79,6 +79,11 @@ h1,h2,h3{text-transform:uppercase;letter-spacing:.03em}
 .lb{flex:0 0 46px;font:700 11px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding-top:4px}.rw>div{flex:1;min-width:0}
 .tl{position:relative;height:8px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);margin-top:6px;overflow:hidden}.tl u{position:absolute;top:0;bottom:0;background:var(--acc)}
 .nt{font-size:15px;color:var(--mut);font-style:italic;margin-top:6px}.hr .dy{margin-bottom:6px}
+.b p,.intro{white-space:pre-line}
+.av{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border:2px solid var(--acc);border-radius:10px;background:linear-gradient(135deg,rgba(168,72,15,.16),rgba(184,137,43,.22));font-weight:700;font-size:16px;line-height:1.4;white-space:pre-line}
+:root[data-t=dark] .av{background:linear-gradient(135deg,rgba(240,149,74,.2),rgba(224,180,90,.14))}
+.av i{flex:none;width:26px;height:26px;border-radius:50%;background:#2b1d12;color:#f6dc9a;border:1px solid var(--gold);display:grid;place-items:center;font:800 15px Cinzel,serif;font-style:normal}
+.av em{display:block;font:700 11px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-style:normal;margin-bottom:2px}
 </style></head><body>
 <div class="bar"><nav id="nav"></nav><button id="tg" aria-label="Cambiar modo claro u oscuro">◐</button></div>
 <header class="hero"><div class="wrap"><img class="logo" src="logo.png" alt="Logo de Hogwarts Magic Rebellion">
@@ -106,7 +111,10 @@ if(nt)b+=`<div class="nt">${E(cap(nt))}</div>`;if(!b)b=`<div class="ht mu">Por d
 return `<div class="hr"><div class="hh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario</div>${b}</div>`}
 const TMR=/(\d{1,2}(?::\d{2})?\s?(?:am|pm)\s+a\s+\d{1,2}(?::\d{2})?\s?(?:am|pm))\s*$/i,DAYR=/lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo/i;
 const DEFIMG={"Gran Comedor":"images/gran-comedor.webp","Sala de retos":"images/sala-de-retos.webp","Postulaciones":"images/postulaciones.webp","Cabina Fotográfica":"images/cabina.webp","Cabina":"images/cabina.webp","Uniforme en Zepeto":"images/zepeto.webp","Corazón de bruja":"images/corazon-de-bruja.webp","Instagram":"images/instagram.webp"};
-function norm(c){c.sections.forEach(s=>s.items.forEach(i=>{if(!i.img&&DEFIMG[i.t])i.img=DEFIMG[i.t];if(["dias","hora","cat","btn"].some(k=>k in i))return;let h=i.h||"";
+function norm(c){c.sections.forEach(s=>s.items.forEach(i=>{if(!i.img&&DEFIMG[i.t])i.img=DEFIMG[i.t];
+const ab=(i.d||"").match(/\s*ETIQUETA A @ABICHUELA EN EL GRAN COMEDOR\s*$/i);if(ab&&!i.aviso){i.d=i.d.slice(0,ab.index).trim();i.aviso="Etiqueta a @Abichuela en el Gran Comedor."}
+const rg=(i.d||"").match(/\s*EL REGISTRO ES OBLIGATORIO PARA PARTICIPAR\.?\s*$/i);if(rg&&!i.aviso){i.d=i.d.slice(0,rg.index).trim();i.aviso="El registro es obligatorio para participar. Si no te registras en las primeras 24 horas, se te elimina por posible fantasma."}
+if(["dias","hora","cat","btn"].some(k=>k in i))return;let h=i.h||"";
 if(["zepeto","canal","instagram"].includes(h)){i.btn=h;i.h="";return}
 if(s.id=="grupos"&&h.includes(" · ")){const p=h.split(" · ");i.cat=p.shift();h=p.join(" · ")}
 if(s.id=="grupos"||s.id=="tiendas"){const m=h.match(TMR);let o="",r=h;if(m){o=m[1];r=h.slice(0,m.index).replace(/[ ,]+$/,"")}const dy=DAYR.test(r);i.dias=dy?r:"";i.hora=o;i.h=dy?"":r}}));return c}
@@ -122,7 +130,7 @@ if(b=="zepeto")f=bt(L.zepeto_ninos,"Uniforme niños")+bt(L.zepeto_ninas,"Uniform
 if(s.id=="grupos"||s.id=="tiendas"||i.dias||i.hora||i.h)f=sch(i)+f;
 const k=s.id=="casas"?K[n]:"",ic=!M&&i.ic?`<div class="ic">${E(i.ic)}</div>`:"";
 const m=M?`<div class="m${s.id=="casas"?" p":""}">${i.img&&i.img!="-"?`<img src="${E(i.img)}" alt="Imagen de ${E(i.t)}" loading="lazy" width="720" height="720">`:`<b>${E(i.t.trim()[0])}</b>`}${cat?`<span class="bd">${E(cat)}</span>`:""}</div>`:"";
-return `<article class="c" data-c="${E(cat)}"${k?` style="--k:${k}"`:""}>${m}<div class="b">${ic}<h3>${E(i.t)}</h3><p>${E(cap(i.d))}</p>${f?`<div class="f">${f}</div>`:""}</div></article>`}
+return `<article class="c" data-c="${E(cat)}"${k?` style="--k:${k}"`:""}>${m}<div class="b">${ic}<h3>${E(i.t)}</h3><p>${E(cap(i.d))}</p>${i.aviso?`<div class="av" role="note"><i aria-hidden="true">!</i><span><em>Importante</em>${E(cap(i.aviso))}</span></div>`:""}${f?`<div class="f">${f}</div>`:""}</div></article>`}
 main.innerHTML=c.sections.map((s,n)=>{const M=s.id=="casas"||s.items.some(i=>i.img&&i.img!="-");
 const cats=s.id=="grupos"?[...new Set(s.items.map(i=>i.cat).filter(Boolean))]:[];
 const fl=cats.length?`<div class="fl"><button class="on" data-c="">Todos</button>${cats.map(x=>`<button data-c="${E(x)}">${E(x)}</button>`).join("")}</div>`:"";
